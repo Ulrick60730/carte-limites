@@ -1,0 +1,23 @@
+# identifiant Geofabrik (europe/france/...)   nom affiche dans l'appli
+alsace                      Alsace
+aquitaine                   Aquitaine
+auvergne                    Auvergne
+basse-normandie             Basse-Normandie
+bourgogne                   Bourgogne
+bretagne                    Bretagne
+centre                      Centre
+champagne-ardenne           Champagne-Ardenne
+corse                       Corse
+franche-comte               Franche-Comté
+haute-normandie             Haute-Normandie
+ile-de-france               Île-de-France
+languedoc-roussillon        Languedoc-Roussillon
+limousin                    Limousin
+lorraine                    Lorraine
+midi-pyrenees               Midi-Pyrénées
+nord-pas-de-calais          Nord-Pas-de-Calais
+pays-de-la-loire            Pays de la Loire
+picardie                    Picardie
+poitou-charentes            Poitou-Charentes
+provence-alpes-cote-d-azur  Provence-Alpes-Côte d'Azur
+rhone-alpes                 Rhône-Alpes

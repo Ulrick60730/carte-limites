@@ -1,0 +1,27 @@
+name: Cartes des limitations
+
+on:
+  schedule:
+    - cron: '0 3 2 * *'      # le 2 de chaque mois a 3 h (UTC)
+  workflow_dispatch:          # bouton "Run workflow" pour lancer a la main
+
+permissions:
+  contents: write
+
+jobs:
+  cartes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool python3-pyosmium
+      - name: Fabrication des cartes (une par region)
+        run: bash fabriquer.sh
+      - name: Publication (release "cartes")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view cartes >/dev/null 2>&1 || gh release create cartes --title "Cartes des limitations" --notes "Cartes mises a jour automatiquement chaque mois. Donnees (c) contributeurs OpenStreetMap, licence ODbL."
+          gh release upload cartes sortie/* --clobber
+          gh release edit cartes --notes "Mise a jour du $(date -u +%Y-%m-%d). Donnees (c) contributeurs OpenStreetMap, licence ODbL (https://www.openstreetmap.org/copyright)."
